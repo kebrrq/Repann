@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Special Question 💌</title>
+<style>
+  :root{
+    --bg:#FFF9FB;
+    --card:#fff;
+    --accent:#ff6b9a;
+    --accent-dark:#e24f7a;
+    --muted:#666;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#FFF6F9 0%, #FFF9FF 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .card{
+    width:100%;
+    max-width:520px;
+    background:var(--card);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:var(--shadow);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  h1{
+    margin:0 0 8px;
+    font-size:28px;
+    color:var(--accent-dark);
+  }
+  p.lead{
+    margin:0 0 18px;
+    color:var(--muted);
+  }
+
+  .emoji-row{
+    font-size:28px;
+    margin-bottom:16px;
+  }
+
+  .question{
+    background:linear-gradient(90deg,#fff 0%, #fff9 100%);
+    padding:16px;
+    border-radius:12px;
+    margin-bottom:18px;
+    border:2px dashed #ffe6ef;
+  }
+
+  .buttons{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:8px;
+  }
+
+  button{
+    cursor:pointer;
+    border:0;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  .yes{
+    background:linear-gradient(90deg,var(--accent),#ff8bb3);
+    color:white;
+  }
+
+  .no{
+    background:#fff;
+    color:var(--accent-dark);
+    border:2px solid #ffd6e6;
+  }
+
+  .result{
+    margin-top:18px;
+    font-size:18px;
+    min-height:44px;
+    transition:all .25s ease;
+  }
+
+  /* falling hearts */
+  .heart{
+    position:fixed;
+    top:-50px;
+    font-size:22px;
+    pointer-events:none;
+    animation:fall 5s linear infinite;
+    opacity:0.95;
+    transform-origin:center;
+  }
+  @keyframes fall{
+    0%{transform: translateY(-10vh) rotate(0deg); opacity:1}
+    100%{transform: translateY(110vh) rotate(360deg); opacity:0}
+  }
+
+  /* small footer */
+  .hint{font-size:13px;color:#999;margin-top:14px}
+  .credit{font-size:12px;color:#bbb;margin-top:8px}
+
+  /* responsive */
+  @media (max-width:420px){
+    .card{padding:18px}
+    h1{font-size:22px}
+    button{padding:10px 14px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<div class="card" role="main" aria-live="polite">
+  <div class="emoji-row">🌸✨💖🌈🥰</div>
+  <h1>Halo, Nandita! 💌</h1>
+  <p class="lead">Aku pengen jujur nih... mau nanya sesuatu yang penting 🌟</p>
+
+  <div class="question">
+    <strong style="font-size:18px">Maukah kamu menjadi pacal aku? 🍦🎬</strong>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Pilih yang jujur aja ya — YES atau NO</div>
+  </div>
+
+  <div class="buttons" role="group" aria-label="Pilihan">
+    <button class="yes" id="btnYes">💖 YES</button>
+    <button class="no" id="btnNo">✖️ NO</button>
+  </div>
+
+  <div class="result" id="result" aria-atomic="true"></div>
+  <div class="hint">Tip: klik tombol YES kalau suka, NO kalau nggak — tenang, tetep temenan 😇</div>
+  <div class="credit">Made with ❤️ — feel free to customize text & emojis</div>
+</div>
+
+<script>
+  // util: create falling hearts (cute confetti)
+  const heartEmojis = ["💖","💘","💞","🌸","✨","🥰","😍"];
+  function spawnHeart(){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.fontSize = (14 + Math.random()*26) + 'px';
+    el.style.animationDuration = (4 + Math.random()*4) + 's';
+    el.style.opacity = (0.6 + Math.random()*0.4);
+    el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    document.body.appendChild(el);
+    // remove after animation
+    setTimeout(()=> el.remove(), 9000);
+  }
+  // spawn periodically but not spammy
+  let heartInterval = setInterval(spawnHeart, 700);
+
+  // buttons logic
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+  const resultEl = document.getElementById('result');
+
+  btnYes.addEventListener('click', ()=>{
+    // celebratory hearts burst
+    for(let i=0;i<16;i++){ setTimeout(spawnHeart, i*80); }
+    resultEl.innerHTML = "Yeay! 🎉 Dia bilang <strong>YES</strong>! Yuk atur waktunya untuk pergi bareng 🍦🎬💕";
+    // subtle animation
+    resultEl.style.color = '#e91e63';
+  });
+
+  btnNo.addEventListener('click', ()=>{
+    resultEl.innerHTML = "Gak apa-apa kok 😊 Terima kasih sudah jujur. Kita tetap teman ya! 🤝🌼";
+    resultEl.style.color = '#666';
+    // change interval to gentler hearts
+    clearInterval(heartInterval);
+    heartInterval = setInterval(spawnHeart, 1400);
+  });
+
+  // Accessibility: allow keyboard (Y/N)
+  document.addEventListener('keydown', (e)=>{
+    if(e.key.toLowerCase() === 'y') btnYes.click();
+    if(e.key.toLowerCase() === 'n') btnNo.click();
+  });
+</script>
+
+</body>
+</html>
